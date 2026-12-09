@@ -2,6 +2,33 @@
 window.SANTI_CONFIG = {
   whatsapp: "5493547304917",
   github: "https://github.com/vstoik",
+  /* Búho: poses = imágenes PNG con fondo transparente (si falta una, usa "idle").
+     stops = qué dice y dónde aparece. side: "left" o "right". pose: nombre de una pose. */
+  owl: {
+    poses: {
+      idle: "owl/idle.png"
+      /* saludo: "owl/saludo.png",
+         hablar: "owl/hablar.png",
+         feliz: "owl/feliz.png",
+         senalar: "owl/senalar.png",
+         pensar: "owl/pensar.png",
+         guino: "owl/guino.png" */
+    },
+    stops: [
+      { target: "#hero", side: "right", pose: "saludo", text: "¡Hola! Soy el búho de Vstoik. Te acompaño mientras mirás la página." },
+      { target: "#trabajos", side: "left", pose: "senalar", text: "Deslizá los círculos y tocá uno: te llevo a la página de verdad." },
+      { target: "#precios", side: "right", pose: "pensar", text: "¿Pago único o mensual? Si dudás, escribile a Santi y lo charlan." },
+      { target: "#story", side: "left", pose: "feliz", text: "Mirá el celular: así es como tus clientes van a llegar a tu web." },
+      { target: "#rubros", side: "right", pose: "hablar", text: "Cada rubro se busca distinto, por eso cada web se piensa distinto." },
+      { target: ".cta", side: "left", pose: "guino", text: "¿Te gustó? Un mensajito por WhatsApp y arrancamos." }
+    ],
+    tips: [
+      "¡Ey, me hiciste cosquillas!",
+      "Tocá los círculos de arriba, están buenísimos.",
+      "Santi responde rápido por WhatsApp.",
+      "Hu hu... digo, ¡hola!"
+    ]
+  },
   projects: [
     {
       category: "Impresión 3D",

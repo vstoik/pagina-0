@@ -31,8 +31,8 @@
 <main>
 <section id="trabajos"><div class="wrap">
 <h2>Cosas que ya están online</h2>
-<p class="lead">Cada proyecto es de un rubro distinto. Abrí las demos y fijate cómo se ven en el celular.</p>
-<div class="works" id="works-list"></div></div></section>
+<p class="lead">Cada proyecto es de un rubro distinto. Deslizá los círculos y tocá uno para abrir la página.</p>
+<div class="reel"><button class="rb prev" aria-label="Anterior">‹</button><div class="reel-track" id="works-list"></div><button class="rb next" aria-label="Siguiente">›</button></div></div></section>
 
 <section id="precios" style="padding-top:0"><div class="wrap">
 <h2>Dos maneras de trabajar</h2>
@@ -60,6 +60,8 @@
 <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="phone" aria-hidden="true">
+<div class="cam"></div><div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div>
+<div class="navb"><span class="tri"></span><span class="sq"></span><span class="ci"></span></div>
 <div class="scr on"><div class="map">📍</div><strong style="font-size:1.15rem">Impresiones 3D Córdoba</strong><span style="color:#51607A">★★★★★ 4,9 · 32 reseñas</span><div><span class="chip b">Llamar</span><span class="chip">Sitio web</span></div></div>
 <div class="scr"><div class="ig"><div class="av"></div><div><strong>@tu.negocio</strong><br><span style="color:#51607A;font-size:.85rem">Hacemos cosas únicas</span></div></div><span class="lnk">tunegocio.com.ar</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px"><div style="aspect-ratio:1;background:var(--mint)"></div><div style="aspect-ratio:1;background:var(--sun)"></div><div style="aspect-ratio:1;background:#B9C8FF"></div><div style="aspect-ratio:1;background:#B9C8FF"></div><div style="aspect-ratio:1;background:var(--mint)"></div><div style="aspect-ratio:1;background:var(--sun)"></div></div></div>
 <div class="scr" style="background:#F3EFE6"><div class="msg in">Hola, vi tu página. ¿Hacés envíos?</div><div class="msg out">¡Hola! Sí, a todo el país. Te paso el catálogo</div><div class="msg in">Perfecto, quiero el de la foto 3</div></div>
@@ -85,6 +87,11 @@
 </div></div>
 </main>
 <footer>Estudio Vstoik, desarrollo web desde Alta Gracia, Córdoba · <a href="https://github.com/vstoik" target="_blank" rel="noopener">GitHub</a></footer>
+
+<div class="owl left" id="owl" role="status" aria-live="polite">
+<img id="owl-img" src="owl/idle.png" alt="Búho de Vstoik">
+<div class="bubble"><button class="x" id="owl-x" aria-label="Silenciar al búho">×</button><span id="owl-text"></span></div>
+</div>
 
 <script src="config.js"></script>
 <script src="main.js"></script>
