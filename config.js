@@ -6,14 +6,14 @@ window.SANTI_CONFIG = {
      stops = qué dice y dónde aparece. side: "left" o "right". pose: nombre de una pose. */
   owl: {
     poses: {
-      idle: "owl/idle.png"
-         saludo: "owl/saludo.png",
-         hablar: "owl/hablar.png",
-         feliz: "owl/feliz.png",
-         senalar: "owl/senalar.png",
-         pensar: "owl/pensar.png",
-         guino: "owl/guino.png" 
-    },
+  idle: "owl/idle.png",
+  saludo: "owl/saludo.png",
+  hablar: "owl/hablar.png",
+  feliz: "owl/feliz.png",
+  senalar: "owl/senalar.png",
+  pensar: "owl/pensar.png",
+  guino: "owl/guino.png"
+},
     stops: [
       { target: "#hero", side: "right", pose: "saludo", text: "¡Hola! Soy el búho de Vstoik. Te acompaño mientras mirás la página." },
       { target: "#trabajos", side: "left", pose: "senalar", text: "Deslizá los círculos y tocá uno: te llevo a la página de verdad." },
