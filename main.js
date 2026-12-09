@@ -235,42 +235,89 @@
     }
   }
 
-  var jokeGroups = [
-    { pose: "feliz", lines: [
-      "¡Ey, me hiciste cosquillas!", "¡Qué bueno que me visites!", "¿Seguimos explorando?", "¡Acá estoy para lo que necesites!", "Admitilo, viniste por mí.", "No quiero presumir, pero soy bastante fachero."
-    ]},
-    { pose: "guino", lines: [
-      "¿No tenés nada mejor que hacer?", "Te estoy vigilando. Soy un búho, es literalmente mi trabajo.", "¿Otra vez vos? Qué sorpresa...", "¿Estás buscando algo o solamente molestándome?", "Tengo ojos grandes, pero paciencia limitada.", "Estoy empezando a sospechar que te gusto."
-    ]},
-    { pose: "pensar", lines: [
-      "¿Estamos navegando la página o la página nos navega a nosotros?", "La vida es como una página web: nunca sabés qué hay más abajo.", "A veces, quedarse quieto también es avanzar.", "El verdadero tesoro son los amigos que hacemos en el camino."
-    ]},
-    { pose: "hablar", lines: [
-      "¿Querés contratarme? Porque trabajo gratis y ya me estoy arrepintiendo.", "Mi sueldo es una semillita por día.", "¿Dónde está mi aguinaldo?", "Me prometieron una oficina y terminé en una página web.", "¿Puedo pedir home office? Ah, cierto... ya estoy en casa."
-    ]},
-    { pose: "senalar", lines: [
-      "Mi psicólogo dice que ponga límites.", "Un clic más y me tomo vacaciones.", "¡BUENO, YA TE VI!", "¿Podés dejar de molestarme?", "¡NO SOY UN TIMBRE!", "Estoy a dos clics de perder la cordura.", "Nadie sabe lo que es ser un búho en esta economía.", "Voy a fingir que no existís."
-    ]},
-    { pose: "saludo", lines: [
-      "Bueno... ¿seguimos siendo amigos? 🥺", "Ganaste. Sos más insistente que yo.", "Necesito un mate y cinco minutos de silencio.", "Me rindo. Pero mañana vuelvo.", "Te estoy observando... siempre."
-    ]}
-  ];
+var jokeGroups = [
+  { pose: "feliz", lines: [
+    "¡Ey, cosquillas! Eso se cobra, eh.",
+    "Qué bueno que viniste. Ya estaba empezando a hablar solo.",
+    "Admitilo, viniste por mí. La página es la excusa.",
+    "No quiero presumir, pero soy el búho más fachero de esta pantalla. Competencia no hay.",
+    "¿Seguimos explorando? Te acompaño, total no tengo adónde ir.",
+    "Cada clic me hace un 3% más famoso. Seguí, seguí."
+  ]},
+  { pose: "guino", lines: [
+    "Te estoy vigilando. Soy un búho, es literalmente mi trabajo.",
+    "¿Otra vez vos? Qué sorpresa... (mentira, ya me lo esperaba).",
+    "¿Buscás algo o solamente me molestás? Ambas opciones son válidas.",
+    "Tengo ojos grandes, pero paciencia limitada.",
+    "Estoy empezando a sospechar que te gusto. Tranqui, no se lo cuento a nadie.",
+    "Dicen que los búhos somos sabios. Yo solo hago como que entiendo."
+  ]},
+  { pose: "pensar", lines: [
+    "¿Estamos navegando la página o la página nos navega a nosotros?",
+    "La vida es como una página web: nunca sabés qué hay más abajo. Spoiler: el footer.",
+    "Estaba pensando en algo profundo, pero me tiró error 404.",
+    "A veces, quedarse quieto también es avanzar. Yo lo hago todo el día.",
+    "El verdadero tesoro son los amigos que hacemos en el camino. Y el botón de contacto.",
+    "Soy un búho nocturno atrapado en un horario de página web. Pensalo."
+  ]},
+  { pose: "hablar", lines: [
+    "¿Querés contratarme? Porque trabajo gratis y ya me estoy arrepintiendo.",
+    "Mi trabajo es mirar la pantalla y verme bien. Cobro en exposición.",
+    "¿Dónde está mi aguinaldo?",
+    "Me prometieron una oficina con vista y terminé en una página web.",
+    "¿Puedo pedir home office? Ah, cierto... ya vivo acá.",
+    "Trabajo 24/7 y nunca me ofrecieron ni un mate."
+  ]},
+  { pose: "senalar", lines: [
+    "Mi psicólogo dice que ponga límites. Listo, este es mi límite.",
+    "Un clic más y me tomo vacaciones. Hablo en serio. Bueno, no.",
+    "Te señalo para que sepas lo que se siente. Incómodo, ¿no?",
+    "El contenido está por allá. Yo soy puro decorado y lo sé.",
+    "Perdí la cuenta de cuántas veces me apretaste. Y eso que cuento hasta tres.",
+    "Dale, apretame otra vez. Total, mi dignidad ya se fue de vacaciones.",
+    "Hablé con mi abogado: dice que tengo derechos de búho."
+  ]},
+  { pose: "saludo", lines: [
+    "Un clic más y te cuento un secreto. ...Mentira, no tengo secretos. Soy un búho.",
+    "¡Hola! ¡Chau! ¡Hola! Ya no sé en qué quedamos.",
+    "Te saludo porque me da fiaca pelearme.",
+    "Saludo con el ala, pero por dentro estoy contando hasta diez.",
+    "Nos vemos. Digo, ya nos estamos viendo. Qué confuso todo.",
+    "Ganaste, sos más curioso que yo. Pero no te acostumbres."
+  ]}
+];
 
   function randomJoke() {
-    var groupIndex;
-    // Va alternando personalidades; cuanto más insiste, más aparecen las gruñonas.
-    if (owlClicks < 4) groupIndex = Math.random() < .65 ? 0 : 1;
-    else if (owlClicks < 7) groupIndex = [1, 2, 3][Math.floor(Math.random() * 3)];
-    else if (owlClicks < 11) groupIndex = [1, 3, 4, 5][Math.floor(Math.random() * 4)];
-    else groupIndex = [3, 4, 5][Math.floor(Math.random() * 3)];
-    var group = jokeGroups[groupIndex];
-    var available = group.lines.filter(function (line) { return lastJokes.indexOf(line) === -1; });
-    if (!available.length) available = group.lines;
-    var line = available[Math.floor(Math.random() * available.length)];
-    lastJokes.push(line);
-    if (lastJokes.length > 8) lastJokes.shift();
-    say(line, group.pose, owl.classList.contains("right") ? "right" : "left");
+  var side = owl.classList.contains("right") ? "right" : "left";
+
+  // Huevo de pascua: se dispara una sola vez, justo en el click 20
+  if (owlClicks === 20) {
+    say("Felicitaciones, desbloqueaste el logro: Persona con demasiado tiempo libre.", "feliz", side);
+    return;
   }
+
+  var groupIndex;
+  // Va alternando personalidades; cuanto más insiste, más aparecen las gruñonas.
+  if (owlClicks < 4) groupIndex = Math.random() < .65 ? 0 : 1;
+  else if (owlClicks < 7) groupIndex = [1, 2, 3][Math.floor(Math.random() * 3)];
+  else if (owlClicks < 11) groupIndex = [1, 3, 4, 5][Math.floor(Math.random() * 4)];
+  else groupIndex = [3, 4, 5][Math.floor(Math.random() * 3)];
+
+  var group = jokeGroups[groupIndex];
+  var available = group.lines.filter(function (line) { return lastJokes.indexOf(line) === -1; });
+
+  // Si se agotaron, al menos que no repita la última que dijo
+  if (!available.length) {
+    var last = lastJokes[lastJokes.length - 1];
+    available = group.lines.filter(function (line) { return line !== last; });
+  }
+  if (!available.length) available = group.lines;
+
+  var line = available[Math.floor(Math.random() * available.length)];
+  lastJokes.push(line);
+  if (lastJokes.length > 8) lastJokes.shift();
+  say(line, group.pose, side);
+}
 
   var faq = {
     services: {
