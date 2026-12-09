@@ -128,18 +128,27 @@
   window.addEventListener("resize", update);
   update();
 
-  /* ---------- Cómo te van a encontrar: cambia solo con el tiempo ---------- */
+  /* ---------- Cómo te van a encontrar: automático + controles manuales ---------- */
   var story = document.getElementById("story");
   var steps = story ? story.querySelectorAll(".step") : [];
   var screens = story ? story.querySelectorAll(".scr") : [];
-  var dots = document.querySelectorAll("#dots i");
+  var dots = document.querySelectorAll("#dots button");
+  var prevStory = document.getElementById("story-prev");
+  var nextStory = document.getElementById("story-next");
   var current = 0, timer = null, storyVisible = false;
 
   function show(i) {
-    if (i === current) return;
+    if (!steps.length) return;
+    i = (i + steps.length) % steps.length;
     [steps, screens, dots].forEach(function (list) {
-      if (list[current]) list[current].classList.remove("on");
-      if (list[i]) list[i].classList.add("on");
+      if (list[current]) {
+        list[current].classList.remove("on");
+        if (list === dots) list[current].removeAttribute("aria-current");
+      }
+      if (list[i]) {
+        list[i].classList.add("on");
+        if (list === dots) list[i].setAttribute("aria-current", "step");
+      }
     });
     current = i;
   }
@@ -147,7 +156,7 @@
   function startAuto() {
     stopAuto();
     if (rm || !storyVisible || !steps.length) return;
-    timer = setInterval(function () { show((current + 1) % steps.length); }, 5500);
+    timer = setInterval(function () { show(current + 1); }, 5500);
   }
   if (story && steps.length) {
     if ("IntersectionObserver" in window) {
@@ -159,8 +168,12 @@
     dots.forEach(function (d, i) {
       d.addEventListener("click", function () { show(i); startAuto(); });
     });
+    if (prevStory) prevStory.addEventListener("click", function () { show(current - 1); startAuto(); });
+    if (nextStory) nextStory.addEventListener("click", function () { show(current + 1); startAuto(); });
     story.addEventListener("mouseenter", stopAuto);
     story.addEventListener("mouseleave", startAuto);
+    story.addEventListener("focusin", stopAuto);
+    story.addEventListener("focusout", startAuto);
   }
 
   /* QR decorativo, no funcional. */
@@ -176,7 +189,7 @@
     }
   }
 
-  /* ---------- Búho ---------- */
+  /* ---------- Búho: aparece una vez y permanece hasta cerrar con X ---------- */
   var oc = config.owl || {};
   var poses = oc.poses || {};
   var stops = oc.stops || [];
@@ -184,12 +197,18 @@
   var owlImg = document.getElementById("owl-img");
   var owlText = document.getElementById("owl-text");
   var owlX = document.getElementById("owl-x");
-  var muted = false, hideT = null, typeT = null, mouthT = null, active = null;
+  var muted = false, typeT = null, mouthT = null, active = null;
 
   function poseSrc(name) { return poses[name] || poses.idle || (owlImg && owlImg.getAttribute("src")); }
 
+  function stopTalking() {
+    clearInterval(typeT); clearInterval(mouthT);
+    typeT = null; mouthT = null;
+    if (owl) owl.classList.remove("talk");
+  }
+
   function hide() {
-    clearTimeout(hideT); clearInterval(typeT); clearInterval(mouthT);
+    stopTalking();
     if (owl) owl.classList.remove("in", "talk");
     if (owlImg && poses.idle) owlImg.src = poses.idle;
     active = null;
@@ -197,7 +216,7 @@
 
   function say(text, pose, side) {
     if (!owl || muted) return;
-    clearTimeout(hideT); clearInterval(typeT); clearInterval(mouthT);
+    stopTalking();
     owl.classList.remove("left", "right");
     owl.classList.add(side === "right" ? "right" : "left", "in");
     owlImg.src = poseSrc(pose);
@@ -215,35 +234,35 @@
         n++;
         owlText.textContent = text.slice(0, n);
         if (n >= text.length) {
-          clearInterval(typeT); clearInterval(mouthT);
-          owl.classList.remove("talk");
+          stopTalking();
           owlImg.src = baseSrc;
         }
       }, 28);
     }
-    hideT = setTimeout(hide, 3800 + text.length * 55);
   }
 
-  if (owl && stops.length && "IntersectionObserver" in window) {
-    var spoken = {};
-    stops.forEach(function (stop, idx) {
-      var el = document.querySelector(stop.target);
-      if (!el) return;
-      new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) {
-          if (spoken[idx] || muted) return;
-          spoken[idx] = true;
-          active = idx;
-          setTimeout(function () { if (active === idx) say(stop.text, stop.pose, stop.side); }, idx === 0 ? 1200 : 500);
-        } else if (active === idx) {
-          hide();
-        }
-      }, { threshold: 0.4 }).observe(el);
-    });
-    owlImg.addEventListener("click", function () {
+  if (owl) {
+    if (owlX) owlX.addEventListener("click", function () { muted = true; hide(); });
+    if (owlImg) owlImg.addEventListener("click", function () {
       var tips = oc.tips || [];
       if (tips.length) say(tips[Math.floor(Math.random() * tips.length)], "feliz", owl.classList.contains("right") ? "right" : "left");
     });
-    owlX.addEventListener("click", function () { muted = true; hide(); });
+    if (stops.length && "IntersectionObserver" in window) {
+      var spoken = {};
+      stops.forEach(function (stop, idx) {
+        var el = document.querySelector(stop.target);
+        if (!el) return;
+        new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) {
+            if (spoken[idx] || muted) return;
+            spoken[idx] = true;
+            active = idx;
+            setTimeout(function () {
+              if (active === idx && !muted) say(stop.text, stop.pose, stop.side);
+            }, idx === 0 ? 1200 : 500);
+          }
+        }, { threshold: 0.4 }).observe(el);
+      });
+    }
   }
 })();
