@@ -1,7 +1,7 @@
 /* Editá este archivo para actualizar datos y enlaces sin tocar el diseño. */
 window.SANTI_CONFIG = {
   whatsapp: "5493547304917",
-  github: "https://github.com/santi-villagood",
+  github: "https://github.com/vstoik",
   projects: [
     {
       category: "Impresión 3D",
@@ -21,21 +21,21 @@ window.SANTI_CONFIG = {
       category: "Gastronomía",
       title: "Menú QR",
       description: "Carta digital para que los clientes consulten el menú desde la mesa.",
-      url: "https://santi-villagood.github.io/menu/",
+      url: "https://vstoik.github.io/menu/",
       status: "Demo"
     },
     {
       category: "Rediseño",
       title: "Grafitoil",
       description: "Rediseño de una página para presentar el negocio de forma más clara.",
-      url: "https://santi-villagood.github.io/grafitoil/",
+      url: "https://vstoik.github.io/grafitoil/",
       status: "Demo"
     },
     {
       category: "Joyería",
       title: "LV Joyas",
       description: "Catálogo digital para mostrar productos y facilitar consultas.",
-      url: "https://santi-villagood.github.io/lv-joyas/",
+      url: "https://vstoik.github.io/lv-joyas/",
       status: "Demo"
     }
   ]
