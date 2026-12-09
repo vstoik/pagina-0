@@ -7,12 +7,12 @@ window.SANTI_CONFIG = {
   owl: {
     poses: {
       idle: "owl/idle.png"
-      /* saludo: "owl/saludo.png",
+         saludo: "owl/saludo.png",
          hablar: "owl/hablar.png",
          feliz: "owl/feliz.png",
          senalar: "owl/senalar.png",
          pensar: "owl/pensar.png",
-         guino: "owl/guino.png" */
+         guino: "owl/guino.png" 
     },
     stops: [
       { target: "#hero", side: "right", pose: "saludo", text: "¡Hola! Soy el búho de Vstoik. Te acompaño mientras mirás la página." },
