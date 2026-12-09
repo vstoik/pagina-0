@@ -134,8 +134,12 @@
   var screens = story ? story.querySelectorAll(".scr") : [];
   var dots = document.querySelectorAll("#dots i");
   var current = 0, timer = null, storyVisible = false;
+  var storyPrev = document.getElementById("story-prev");
+  var storyNext = document.getElementById("story-next");
 
   function show(i) {
+    if (!steps.length) return;
+    i = (i + steps.length) % steps.length;
     if (i === current) return;
     [steps, screens, dots].forEach(function (list) {
       if (list[current]) list[current].classList.remove("on");
@@ -157,8 +161,16 @@
       }, { threshold: 0.35 }).observe(story);
     } else { storyVisible = true; startAuto(); }
     dots.forEach(function (d, i) {
+      d.setAttribute("role", "button");
+      d.setAttribute("tabindex", "0");
+      d.setAttribute("aria-label", "Mostrar paso " + (i + 1));
       d.addEventListener("click", function () { show(i); startAuto(); });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); startAuto(); }
+      });
     });
+    if (storyPrev) storyPrev.addEventListener("click", function () { show(current - 1); startAuto(); });
+    if (storyNext) storyNext.addEventListener("click", function () { show(current + 1); startAuto(); });
     story.addEventListener("mouseenter", stopAuto);
     story.addEventListener("mouseleave", startAuto);
   }
