@@ -128,27 +128,18 @@
   window.addEventListener("resize", update);
   update();
 
-  /* ---------- Cómo te van a encontrar: automático + controles manuales ---------- */
+  /* ---------- Cómo te van a encontrar: cambia solo con el tiempo ---------- */
   var story = document.getElementById("story");
   var steps = story ? story.querySelectorAll(".step") : [];
   var screens = story ? story.querySelectorAll(".scr") : [];
-  var dots = document.querySelectorAll("#dots button");
-  var prevStory = document.getElementById("story-prev");
-  var nextStory = document.getElementById("story-next");
+  var dots = document.querySelectorAll("#dots i");
   var current = 0, timer = null, storyVisible = false;
 
   function show(i) {
-    if (!steps.length) return;
-    i = (i + steps.length) % steps.length;
+    if (i === current) return;
     [steps, screens, dots].forEach(function (list) {
-      if (list[current]) {
-        list[current].classList.remove("on");
-        if (list === dots) list[current].removeAttribute("aria-current");
-      }
-      if (list[i]) {
-        list[i].classList.add("on");
-        if (list === dots) list[i].setAttribute("aria-current", "step");
-      }
+      if (list[current]) list[current].classList.remove("on");
+      if (list[i]) list[i].classList.add("on");
     });
     current = i;
   }
@@ -156,7 +147,7 @@
   function startAuto() {
     stopAuto();
     if (rm || !storyVisible || !steps.length) return;
-    timer = setInterval(function () { show(current + 1); }, 5500);
+    timer = setInterval(function () { show((current + 1) % steps.length); }, 5500);
   }
   if (story && steps.length) {
     if ("IntersectionObserver" in window) {
@@ -168,12 +159,8 @@
     dots.forEach(function (d, i) {
       d.addEventListener("click", function () { show(i); startAuto(); });
     });
-    if (prevStory) prevStory.addEventListener("click", function () { show(current - 1); startAuto(); });
-    if (nextStory) nextStory.addEventListener("click", function () { show(current + 1); startAuto(); });
     story.addEventListener("mouseenter", stopAuto);
     story.addEventListener("mouseleave", startAuto);
-    story.addEventListener("focusin", stopAuto);
-    story.addEventListener("focusout", startAuto);
   }
 
   /* QR decorativo, no funcional. */
@@ -189,7 +176,7 @@
     }
   }
 
-  /* ---------- Búho: aparece una vez y permanece hasta cerrar con X ---------- */
+  /* ---------- Búho interactivo: preguntas frecuentes + personalidad ---------- */
   var oc = config.owl || {};
   var poses = oc.poses || {};
   var stops = oc.stops || [];
@@ -197,72 +184,170 @@
   var owlImg = document.getElementById("owl-img");
   var owlText = document.getElementById("owl-text");
   var owlX = document.getElementById("owl-x");
+  var owlTrigger = document.getElementById("owl-trigger");
+  var owlFaq = document.getElementById("owl-faq");
+  var owlAnswer = document.getElementById("owl-answer");
   var muted = false, typeT = null, mouthT = null, active = null;
+  var owlClicks = 0, faqOpened = false, lastJokes = [];
 
   function poseSrc(name) { return poses[name] || poses.idle || (owlImg && owlImg.getAttribute("src")); }
-
-  function stopTalking() {
-    clearInterval(typeT); clearInterval(mouthT);
-    typeT = null; mouthT = null;
-    if (owl) owl.classList.remove("talk");
+  function showOwl() {
+    if (!owl || muted) return;
+    owl.classList.add("in");
   }
-
-  function hide() {
-    stopTalking();
-    if (owl) owl.classList.remove("in", "talk");
-    if (owlImg && poses.idle) owlImg.src = poses.idle;
-    active = null;
-  }
-
   function say(text, pose, side) {
     if (!owl || muted) return;
-    stopTalking();
+    clearInterval(typeT); clearInterval(mouthT);
     owl.classList.remove("left", "right");
     owl.classList.add(side === "right" ? "right" : "left", "in");
-    owlImg.src = poseSrc(pose);
+    if (owlImg) owlImg.src = poseSrc(pose || "feliz");
     var n = 0;
     if (rm) {
       owlText.textContent = text;
     } else {
       owlText.textContent = "";
       owl.classList.add("talk");
-      var talkSrc = poses.hablar, baseSrc = poseSrc(pose), open = false;
-      if (talkSrc) {
-        mouthT = setInterval(function () { open = !open; owlImg.src = open ? talkSrc : baseSrc; }, 150);
+      var talkSrc = poses.hablar, baseSrc = poseSrc(pose || "feliz"), open = false;
+      if (talkSrc && owlImg) {
+        mouthT = setInterval(function () { open = !open; owlImg.src = open ? talkSrc : baseSrc; }, 170);
       }
       typeT = setInterval(function () {
         n++;
         owlText.textContent = text.slice(0, n);
         if (n >= text.length) {
-          stopTalking();
-          owlImg.src = baseSrc;
+          clearInterval(typeT); clearInterval(mouthT);
+          owl.classList.remove("talk");
+          if (owlImg) owlImg.src = baseSrc;
         }
-      }, 28);
+      }, 22);
     }
   }
 
+  var jokeGroups = [
+    { pose: "feliz", lines: [
+      "¡Ey, me hiciste cosquillas!", "¡Qué bueno que me visites!", "¿Seguimos explorando?", "¡Acá estoy para lo que necesites!", "Admitilo, viniste por mí.", "No quiero presumir, pero soy bastante fachero."
+    ]},
+    { pose: "guino", lines: [
+      "¿No tenés nada mejor que hacer?", "Te estoy vigilando. Soy un búho, es literalmente mi trabajo.", "¿Otra vez vos? Qué sorpresa...", "¿Estás buscando algo o solamente molestándome?", "Tengo ojos grandes, pero paciencia limitada.", "Estoy empezando a sospechar que te gusto."
+    ]},
+    { pose: "pensar", lines: [
+      "¿Estamos navegando la página o la página nos navega a nosotros?", "La vida es como una página web: nunca sabés qué hay más abajo.", "A veces, quedarse quieto también es avanzar.", "El verdadero tesoro son los amigos que hacemos en el camino."
+    ]},
+    { pose: "hablar", lines: [
+      "¿Querés contratarme? Porque trabajo gratis y ya me estoy arrepintiendo.", "Mi sueldo es una semillita por día.", "¿Dónde está mi aguinaldo?", "Me prometieron una oficina y terminé en una página web.", "¿Puedo pedir home office? Ah, cierto... ya estoy en casa."
+    ]},
+    { pose: "senalar", lines: [
+      "Mi psicólogo dice que ponga límites.", "Un clic más y me tomo vacaciones.", "¡BUENO, YA TE VI!", "¿Podés dejar de molestarme?", "¡NO SOY UN TIMBRE!", "Estoy a dos clics de perder la cordura.", "Nadie sabe lo que es ser un búho en esta economía.", "Voy a fingir que no existís."
+    ]},
+    { pose: "saludo", lines: [
+      "Bueno... ¿seguimos siendo amigos? 🥺", "Ganaste. Sos más insistente que yo.", "Necesito un mate y cinco minutos de silencio.", "Me rindo. Pero mañana vuelvo.", "Te estoy observando... siempre."
+    ]}
+  ];
+
+  function randomJoke() {
+    var groupIndex;
+    // Va alternando personalidades; cuanto más insiste, más aparecen las gruñonas.
+    if (owlClicks < 4) groupIndex = Math.random() < .65 ? 0 : 1;
+    else if (owlClicks < 7) groupIndex = [1, 2, 3][Math.floor(Math.random() * 3)];
+    else if (owlClicks < 11) groupIndex = [1, 3, 4, 5][Math.floor(Math.random() * 4)];
+    else groupIndex = [3, 4, 5][Math.floor(Math.random() * 3)];
+    var group = jokeGroups[groupIndex];
+    var available = group.lines.filter(function (line) { return lastJokes.indexOf(line) === -1; });
+    if (!available.length) available = group.lines;
+    var line = available[Math.floor(Math.random() * available.length)];
+    lastJokes.push(line);
+    if (lastJokes.length > 8) lastJokes.shift();
+    say(line, group.pose, owl.classList.contains("right") ? "right" : "left");
+  }
+
+  var faq = {
+    services: {
+      pose: "senalar",
+      text: "En Vstoik hago páginas web para negocios, menús QR y catálogos digitales. La idea es que tus clientes encuentren lo que ofrecés y puedan consultarte fácilmente."
+    },
+    price: {
+      pose: "pensar",
+      text: "¡Cada proyecto es distinto! En la página vas a encontrar las modalidades de pago único y mantenimiento mensual. Los precios se consultan según lo que necesites."
+    },
+    plans: {
+      pose: "feliz",
+      text: "Con pago único tenés diseño a medida, adaptación al celular, publicación, WhatsApp, mapa y una ronda de ajustes. Con mantenimiento se suma hosting, dominio, actualizaciones de contenido y soporte por WhatsApp."
+    },
+    time: {
+      pose: "pensar",
+      text: "Depende del tipo de página y de la información que haya que preparar. Contame qué tenés en mente y Santi puede darte una estimación para tu proyecto."
+    },
+    location: {
+      pose: "senalar",
+      text: "Vstoik trabaja desde Alta Gracia, Córdoba. También podemos conversar y trabajar a distancia."
+    },
+    contact: {
+      pose: "guino",
+      text: "¡Facilísimo! Podés escribirle directamente a Santi por WhatsApp y contarle qué necesitás."
+    }
+  };
+
+  function answerFaq(key) {
+    var item = faq[key];
+    if (!item || !owlAnswer) return;
+    owlAnswer.hidden = false;
+    owlAnswer.textContent = item.text;
+    if (key === "contact") {
+      var link = document.createElement("a");
+      link.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent("Hola Santi, quiero consultar por un proyecto para Vstoik.");
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Escribir por WhatsApp ↗";
+      owlAnswer.appendChild(document.createElement("br"));
+      owlAnswer.appendChild(link);
+    }
+    say("¡Buena pregunta! " + item.text, item.pose, owl.classList.contains("right") ? "right" : "left");
+  }
+
   if (owl) {
-    if (owlX) owlX.addEventListener("click", function () { muted = true; hide(); });
-    if (owlImg) owlImg.addEventListener("click", function () {
-      var tips = oc.tips || [];
-      if (tips.length) say(tips[Math.floor(Math.random() * tips.length)], "feliz", owl.classList.contains("right") ? "right" : "left");
-    });
+    // Las apariciones por sección ahora cambian el mensaje, pero nunca hacen desaparecer al búho.
     if (stops.length && "IntersectionObserver" in window) {
       var spoken = {};
       stops.forEach(function (stop, idx) {
         var el = document.querySelector(stop.target);
         if (!el) return;
         new IntersectionObserver(function (en) {
-          if (en[0].isIntersecting) {
-            if (spoken[idx] || muted) return;
+          if (en[0].isIntersecting && !spoken[idx] && !muted && !faqOpened) {
             spoken[idx] = true;
             active = idx;
             setTimeout(function () {
-              if (active === idx && !muted) say(stop.text, stop.pose, stop.side);
-            }, idx === 0 ? 1200 : 500);
+              if (!muted && active === idx) say(stop.text, stop.pose, stop.side);
+            }, idx === 0 ? 900 : 450);
           }
         }, { threshold: 0.4 }).observe(el);
       });
     }
+
+    if (owlTrigger) owlTrigger.addEventListener("click", function () {
+      if (muted) return;
+      owlClicks++;
+      showOwl();
+      if (!faqOpened) {
+        faqOpened = true;
+        if (owlFaq) owlFaq.hidden = false;
+        if (owlAnswer) owlAnswer.hidden = true;
+        say("¡Acá tenés! Elegí una pregunta y te cuento. Y si me seguís tocando, también tengo comentarios...", "feliz", owl.classList.contains("right") ? "right" : "left");
+      } else {
+        randomJoke();
+      }
+    });
+
+    if (owlFaq) owlFaq.addEventListener("click", function (e) {
+      var button = e.target.closest("[data-faq]");
+      if (!button) return;
+      answerFaq(button.getAttribute("data-faq"));
+    });
+
+    if (owlX) owlX.addEventListener("click", function () {
+      muted = true;
+      clearInterval(typeT); clearInterval(mouthT);
+      owl.classList.remove("in", "talk");
+    });
   }
+
 })();

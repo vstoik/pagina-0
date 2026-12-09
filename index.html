@@ -57,17 +57,7 @@
 <div class="step"><h3>QR en lo físico</h3><p>Tarjetas, packaging, stickers, flyers, la camioneta, el dron o la mesa en una feria. Todo lo que ve el cliente lleva a tu web.</p></div>
 <div class="step"><h3>Boca a boca</h3><p>Firma de mail y recomendaciones: "mirá la página" funciona mejor que pasar fotos sueltas.</p></div>
 </div>
-<div class="story-controls" aria-label="Controles de Cómo te van a encontrar">
-<button class="story-arrow" id="story-prev" type="button" aria-label="Paso anterior">‹</button>
-<div class="dots" id="dots">
-<button class="on" type="button" aria-label="Ir al paso 1" aria-current="step"></button>
-<button type="button" aria-label="Ir al paso 2"></button>
-<button type="button" aria-label="Ir al paso 3"></button>
-<button type="button" aria-label="Ir al paso 4"></button>
-<button type="button" aria-label="Ir al paso 5"></button>
-</div>
-<button class="story-arrow" id="story-next" type="button" aria-label="Paso siguiente">›</button>
-</div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="phone" aria-hidden="true">
 <div class="cam"></div><div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div>
@@ -98,9 +88,26 @@
 </main>
 <footer>Estudio Vstoik, desarrollo web desde Alta Gracia, Córdoba · <a href="https://github.com/vstoik" target="_blank" rel="noopener">GitHub</a></footer>
 
-<div class="owl left" id="owl" role="status" aria-live="polite">
-<img id="owl-img" src="owl/idle.png" alt="Búho de Vstoik">
-<div class="bubble"><button class="x" id="owl-x" aria-label="Silenciar al búho">×</button><span id="owl-text"></span></div>
+<div class="owl left" id="owl" role="region" aria-label="Asistente del búho de Vstoik">
+  <button class="owl-avatar" id="owl-trigger" type="button" aria-label="Hablar con el búho">
+    <img id="owl-img" src="owl/idle.png" alt="Búho de Vstoik">
+  </button>
+  <div class="bubble" id="owl-bubble">
+    <button class="x" id="owl-x" type="button" aria-label="Ocultar al búho">×</button>
+    <span id="owl-text" aria-live="polite">¡Hola! Soy el búho de Vstoik. Tocame si necesitás ayuda.</span>
+    <div class="owl-faq" id="owl-faq" hidden>
+      <p class="owl-faq-title">¿Qué querés saber?</p>
+      <div class="owl-faq-list">
+        <button type="button" data-faq="services">¿Qué servicios ofrecen?</button>
+        <button type="button" data-faq="price">¿Cuánto cuesta una página?</button>
+        <button type="button" data-faq="plans">¿Qué incluye cada modalidad?</button>
+        <button type="button" data-faq="time">¿Cuánto tardan?</button>
+        <button type="button" data-faq="location">¿Dónde están ubicados?</button>
+        <button type="button" data-faq="contact">¿Cómo puedo contactarlos?</button>
+      </div>
+      <div class="owl-answer" id="owl-answer" hidden></div>
+    </div>
+  </div>
 </div>
 
 <script src="config.js"></script>
