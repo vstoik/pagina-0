@@ -35,15 +35,15 @@
 <div class="reel"><button class="rb prev" aria-label="Anterior">‹</button><div class="reel-track" id="works-list"></div><button class="rb next" aria-label="Siguiente">›</button></div></div></section>
 
 <section id="precios" style="padding-top:0"><div class="wrap">
-<h2>Dos maneras de trabajar</h2>
-<p class="lead">Elegí según cuánto querés ocuparte vos de tu web.</p>
+<h2>Dos maneras de pagar</h2>
+<p class="lead">Elegí la que te quede más cómoda. En las dos, primero ves un demo de cómo quedaría tu página. El precio de cada opción lo ves más abajo.</p>
 <div class="offer">
-<div class="plan"><h3>Pago único</h3><div class="price">Consultá precio</div>
-<ul><li>Diseño a medida y adaptado al celular</li><li>Publicada en internet</li><li>Botón de WhatsApp y mapa</li><li>Una ronda de ajustes</li></ul>
-<a class="btn" href="#" data-whatsapp data-message="Hola Santi, me interesa el pago único" target="_blank" rel="noopener">Pedir presupuesto</a></div>
-<div class="plan hi"><h3>Con mantenimiento</h3><div class="price">Consultá precio mensual</div>
-<ul><li>Todo lo del pago único</li><li>Hosting y dominio propios</li><li>Actualizo precios, fotos y textos</li><li>Soporte directo por WhatsApp</li></ul>
-<a class="btn wa" href="#" data-whatsapp data-message="Hola Santi, me interesa el plan mensual" target="_blank" rel="noopener">Quiero este plan</a></div>
+<div class="plan"><h3>Pagás de una</h3><div class="price">Hasta en 3 cuotas</div>
+<ul><li>Ves el demo antes de pagar</li><li>Con la primera cuota arranco a armarla</li><li>La página queda tuya</li><li>Diseño a medida, adaptado al celular y publicado en internet</li></ul>
+<a class="btn" href="#" data-whatsapp data-message="Hola Santi, quiero pagar de una y ver un demo" target="_blank" rel="noopener">Pedir un demo</a></div>
+<div class="plan hi"><h3>Suscripción mensual</h3><div class="price">Una cuota baja por mes</div>
+<ul><li>La forma más liviana de empezar</li><li>Hosting y dominio propios, y actualizo precios, fotos y textos</li><li>Si dejás de pagar, tenés 2 meses de gracia y después la página se pausa</li><li>Podés comprarla con descuento o retomar la suscripción y vuelve</li></ul>
+<a class="btn wa" href="#" data-whatsapp data-message="Hola Santi, me interesa la suscripción mensual" target="_blank" rel="noopener">Quiero la suscripción</a></div>
 </div></div></section>
 
 <section class="story" id="story" aria-label="Cómo te encuentran tus clientes">
@@ -75,14 +75,11 @@
 </div>
 </section>
 
-<section id="rubros"><div class="wrap">
-<h2>Cada rubro se encuentra distinto</h2>
-<p class="lead">Por eso cada web se arma pensando dónde busca tu cliente.</p>
-<div class="rub">
-<div><h3>Impresión 3D</h3><p>La gente busca en Google y compara. Va muy bien una galería de trabajos y un formulario para subir el archivo y pedir cotización. Suman Mercado Libre y los grupos de makers.</p></div>
-<div><h3>Servicios del campo</h3><p>El productor se entera por recomendación, agronomías, cooperativas y grupos de WhatsApp. La web funciona como credencial: fotos, equipos, zona y presupuesto por hectárea.</p></div>
-<div><h3>Artesanías</h3><p>Rubro muy visual. Instagram, TikTok y Pinterest traen la visita, las ferias suman con QR, y la web es el catálogo con botón de pedido.</p></div>
-</div></div></section>
+<section id="opciones"><div class="wrap">
+<h2>Elegí tu página</h2>
+<p class="lead">Tocá un mosaico y mirá qué incluye y cuánto sale.</p>
+<div class="mosaic" id="mosaic"></div>
+</div></section>
 
 <div class="wrap"><div class="cta">
 <h2>¿Armamos la tuya?</h2>
@@ -91,6 +88,31 @@
 </div></div>
 </main>
 <footer>Estudio Vstoik, desarrollo web desde Alta Gracia, Córdoba · <a href="https://github.com/vstoik" target="_blank" rel="noopener">GitHub</a></footer>
+
+<dialog class="win-dlg" id="win" aria-labelledby="win-title">
+<div class="win" id="win-box">
+<header class="win-bar"><strong id="win-title"></strong><button class="win-x" id="win-x" type="button" aria-label="Cerrar">×</button></header>
+<div class="win-body">
+<div class="win-info">
+<p class="win-lead" id="win-lead"></p>
+<h3>Qué esperar</h3>
+<ul class="win-list" id="win-list"></ul>
+<div class="win-vars" id="win-vars" hidden><h3>Elegí una versión</h3><div class="win-var-list" id="win-var-list"></div></div>
+<p class="win-note" id="win-note" hidden></p>
+</div>
+<div class="win-pay">
+<div class="pay-tabs" id="pay-tabs" role="group" aria-label="Forma de pago">
+<button type="button" data-mode="deUna" aria-pressed="true">Pagás de una</button>
+<button type="button" data-mode="suscripcion" aria-pressed="false">Suscripción</button>
+</div>
+<div class="pay-price" id="pay-price"></div>
+<div class="pay-sub" id="pay-sub"></div>
+<div class="pay-list" id="pay-list"></div>
+<a class="btn wa" id="win-cta" href="#" target="_blank" rel="noopener">Pedir el demo de esta opción</a>
+</div>
+</div>
+</div>
+</dialog>
 
 <div class="owl left" id="owl" role="region" aria-label="Asistente del búho de Vstoik">
   <button class="owl-avatar" id="owl-trigger" type="button" aria-label="Hablar con el búho">
@@ -102,6 +124,7 @@
     <div class="owl-faq" id="owl-faq" hidden>
       <p class="owl-faq-title">¿Qué querés saber?</p>
       <div class="owl-faq-list">
+        <button type="button" data-faq="pick">Ayudame a elegir mi página</button>
         <button type="button" data-faq="services">¿Qué servicios ofrecen?</button>
         <button type="button" data-faq="price">¿Cuánto cuesta una página?</button>
         <button type="button" data-faq="plans">¿Qué incluye cada modalidad?</button>
@@ -111,8 +134,15 @@
       </div>
       <div class="owl-answer" id="owl-answer" hidden></div>
     </div>
+    <div class="owl-pick" id="owl-pick" hidden>
+      <p class="owl-faq-title">¿Qué querés lograr?</p>
+      <div class="owl-faq-list" id="owl-pick-list"></div>
+      <div class="owl-answer" id="owl-pick-res" hidden></div>
+      <button class="owl-back" id="owl-pick-back" type="button">Volver a las preguntas</button>
+    </div>
   </div>
 </div>
+<button class="owl-call" id="owl-call" type="button" hidden><img src="owl/idle.png" alt=""><span>Llamar a Santi</span></button>
 
 <script src="config.js"></script>
 <script src="main.js"></script>
