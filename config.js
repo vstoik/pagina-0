@@ -16,10 +16,10 @@ window.SANTI_CONFIG = {
 },
     stops: [
       { target: "#hero", side: "right", pose: "saludo", text: "¡Hola! Soy el búho de Vstoik. Te acompaño mientras mirás la página." },
-      { target: "#trabajos", side: "left", pose: "senalar", text: "Deslizá los círculos y tocá uno: te llevo a la página de verdad." },
-      { target: "#precios", side: "right", pose: "pensar", text: "¿Pagás de una o con suscripción? Si dudás, escribile a Santi y lo charlan." },
-      { target: "#story", side: "left", pose: "feliz", text: "Mirá el celular: así es como tus clientes van a llegar a tu web." },
       { target: "#opciones", side: "right", pose: "senalar", text: "Tocá un mosaico y te muestro qué incluye y cuánto sale. Si no sabés cuál, llamame." },
+      { target: "#trabajos", side: "left", pose: "senalar", text: "Deslizá los círculos y tocá uno: te llevo a la página de verdad." },
+      { target: "#story", side: "left", pose: "feliz", text: "Mirá el celular: así es como tus clientes van a llegar a tu web." },
+      { target: "#precios", side: "right", pose: "pensar", text: "¿Pagás de una o con suscripción? Si dudás, escribile a Santi y lo charlan." },
       { target: ".cta", side: "left", pose: "guino", text: "¿Te gustó? Un mensajito por WhatsApp y arrancamos." }
     ],
     /* "Ayudame a elegir": la pregunta, y qué opción recomienda el búho.
