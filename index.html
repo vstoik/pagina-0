@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="carpetas.css">
 </head>
 <body>
 <div class="bar" id="bar"></div>
@@ -31,7 +32,7 @@
 <main>
 <section id="opciones"><div class="wrap">
 <h2>Elegí tu página</h2>
-<p class="lead">Tocá un mosaico y mirá qué incluye y cuánto sale.</p>
+<p class="lead">Abrí una carpeta y mirá qué incluye y cuánto sale.</p>
 <div class="mosaic" id="mosaic"></div>
 </div></section>
 
@@ -40,12 +41,17 @@
 <p class="lead">Cada proyecto es de un rubro distinto. Deslizá los círculos y tocá uno para abrir la página.</p>
 <div class="reel"><button class="rb prev" aria-label="Anterior">‹</button><div class="reel-track" id="works-list"></div><button class="rb next" aria-label="Siguiente">›</button></div></div></section>
 
+<section id="sobre-mi"><div class="wrap sobre">
+<h2>Sobre mí</h2>
+<p>Soy Santiago, estudiante de Ingeniería en Sistemas en la UTN Córdoba. Hago páginas web desde Alta Gracia. Hablás directamente conmigo, desde la idea hasta que queda publicada.</p>
+</div></section>
+
 <section class="story" id="story" aria-label="Cómo te encuentran tus clientes">
 <div class="pin">
 <div>
 <h2>Cómo te van a encontrar</h2>
 <div class="steps">
-<div class="step on"><h3>Google Maps</h3><p>Cuando alguien busca "impresión 3D Córdoba", aparece tu ficha con teléfono, fotos, reseñas y el link a tu web. Es gratis y mucha gente se olvida.</p></div>
+<div class="step on"><h3>Google Maps</h3><p>Cuando alguien busca lo que hacés, aparece tu ficha con teléfono, fotos, reseñas y el link a tu web. Es gratis y mucha gente se olvida.</p></div>
 <div class="step"><h3>Link en tus redes</h3><p>Un solo link, bien visible, en la bio de Instagram, Facebook y TikTok. Todo lo que mostrás en las redes termina en tu página.</p></div>
 <div class="step"><h3>WhatsApp Business</h3><p>El link en el perfil, catálogo, respuestas automáticas y un botón dentro de la web. En Argentina la venta casi siempre se cierra por ahí.</p></div>
 <div class="step"><h3>QR en lo físico</h3><p>Tarjetas, packaging, stickers, flyers, la camioneta, el dron o la mesa en una feria. Todo lo que ve el cliente lleva a tu web.</p></div>
@@ -60,7 +66,7 @@
 <div class="phone" aria-hidden="true">
 <div class="cam"></div><div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div>
 <div class="navb"><span class="tri"></span><span class="sq"></span><span class="ci"></span></div>
-<div class="scr on"><div class="map">📍</div><strong style="font-size:1.15rem">Impresiones 3D Córdoba</strong><span style="color:#51607A">★★★★★ 4,9 · 32 reseñas</span><div><span class="chip b">Llamar</span><span class="chip">Sitio web</span></div></div>
+<div class="scr on"><div class="map">📍</div><strong style="font-size:1.15rem">Tu negocio en Google</strong><span style="color:#51607A">Fotos, horarios y contacto</span><div><span class="chip b">Llamar</span><span class="chip">Sitio web</span></div></div>
 <div class="scr"><div class="ig"><div class="av"></div><div><strong>@tu.negocio</strong><br><span style="color:#51607A;font-size:.85rem">Hacemos cosas únicas</span></div></div><span class="lnk">tunegocio.com.ar</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px"><div style="aspect-ratio:1;background:var(--mint)"></div><div style="aspect-ratio:1;background:var(--sun)"></div><div style="aspect-ratio:1;background:#B9C8FF"></div><div style="aspect-ratio:1;background:#B9C8FF"></div><div style="aspect-ratio:1;background:var(--mint)"></div><div style="aspect-ratio:1;background:var(--sun)"></div></div></div>
 <div class="scr" style="background:#F3EFE6"><div class="msg in">Hola, vi tu página. ¿Hacés envíos?</div><div class="msg out">¡Hola! Sí, a todo el país. Te paso el catálogo</div><div class="msg in">Perfecto, quiero el de la foto 3</div></div>
 <div class="scr" style="align-items:center;text-align:center"><strong style="font-size:1.1rem">Escaneá y mirá el menú</strong><div class="qr" id="qr"></div><span style="color:#51607A">Mesa 4</span></div>
@@ -71,7 +77,7 @@
 
 <section id="precios"><div class="wrap">
 <h2>Dos maneras de pagar</h2>
-<p class="lead">Elegí la que te quede más cómoda. En las dos, primero ves un demo de cómo quedaría tu página. El precio de cada opción lo ves en los mosaicos de más arriba.</p>
+<p class="lead">Elegí la que te quede más cómoda. En las dos, primero ves un demo de cómo quedaría tu página. El precio de cada opción lo ves en las carpetas de más arriba.</p>
 <div class="offer">
 <div class="plan"><h3>Pagás de una</h3><div class="price">Hasta en 3 cuotas</div>
 <ul><li>Ves el demo antes de pagar</li><li>Con la primera cuota arranco a armarla</li><li>La página queda tuya</li><li>Diseño a medida, adaptado al celular y publicado en internet</li></ul>
@@ -146,5 +152,6 @@
 
 <script src="config.js"></script>
 <script src="main.js"></script>
+<script src="carpetas.js"></script>
 </body>
 </html>

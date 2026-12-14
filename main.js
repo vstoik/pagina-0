@@ -331,7 +331,7 @@ var jokeGroups = [
     },
     price: {
       pose: "pensar",
-      text: "Cada opción tiene su precio en los mosaicos de la página: tocá uno y ves cuánto sale, pagando de una o con suscripción mensual."
+      text: "Cada opción tiene su precio en las carpetas de la página: abrí una y ves cuánto sale, pagando de una o con suscripción mensual."
     },
     plans: {
       pose: "feliz",
