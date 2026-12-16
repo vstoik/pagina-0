@@ -157,6 +157,13 @@ window.SANTI_CONFIG = {
       status: "Demo"
     },
     {
+      category: "Joyería y Relojería",
+      title: "Relojeria",
+      description: "Presentacion visual y rapida.",
+      url: "wsegado.pages.dev",
+      status: "Sitio publicado"
+    },
+    {
       category: "Rediseño",
       title: "Grafitoil",
       description: "Rediseño de una página para presentar el negocio de forma más clara.",
