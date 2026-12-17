@@ -160,7 +160,7 @@ window.SANTI_CONFIG = {
       category: "Joyería y Relojería",
       title: "Relojeria",
       description: "Presentacion visual y rapida.",
-      url: "wsegado.pages.dev",
+      url: "https://wsegado.pages.dev/",
       status: "Sitio publicado"
     },
     {
